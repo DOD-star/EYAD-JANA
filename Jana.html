@@ -113,6 +113,7 @@
             height: 62px;
             border-radius: 14px;
             object-fit: cover;
+            object-position: 50% 15%;
             border: 2px solid rgba(255, 107, 129, 0.6);
             flex-shrink: 0;
             transition: transform 0.4s ease, box-shadow 0.4s ease;
@@ -231,9 +232,23 @@
         .media-card img,
         .media-card video {
             width: 100%;
-            height: 250px;
+            height: 270px;
             object-fit: cover;
+            object-position: center;
             display: block;
+        }
+
+        /* تظبيط زاوية كل صورة من الـ 3 صور */
+        .mem1-img {
+            object-position: 50% 15% !important;
+        }
+
+        .mem2-img {
+            object-position: 50% 68% !important;
+        }
+
+        .mem3-img {
+            object-position: 50% 20% !important;
         }
 
         .media-card p {
@@ -435,15 +450,15 @@
             <h2 class="section-title">Favorite Memories</h2>
             <div class="gallery">
                 <div class="media-card">
-                    <img src="memory1.jpg" alt="Favorite Memory 1">
+                    <img src="memory1.jpg" alt="Favorite Memory 1" class="mem1-img">
                     <p>Every moment with you is a treasure ✨</p>
                 </div>
                 <div class="media-card">
-                    <img src="memory2.jpg" alt="Favorite Memory 2">
+                    <img src="memory2.jpg" alt="Favorite Memory 2" class="mem2-img">
                     <p>My favorite smile in the whole world ❤️</p>
                 </div>
                 <div class="media-card">
-                    <img src="memory3.jpg" alt="Favorite Memory 3">
+                    <img src="memory3.jpg" alt="Favorite Memory 3" class="mem3-img">
                     <p>Days that stay in my heart forever 🌸</p>
                 </div>
             </div>

@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>To My Love ❤️</title>
-    <!-- استيراد خطوط إنجليزي فخمة -->
-    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Great+Vibes&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
-    
+    <!-- استيراد خطوط إنجليزي وعربي فخمة -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Cinzel:wght@600;700&family=Great+Vibes&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
     <style>
         * {
             margin: 0;
@@ -15,25 +15,95 @@
         }
 
         body {
-            background-color: #0b0c10;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
             color: #ffffff;
             font-family: 'Montserrat', sans-serif;
-            height: 100vh;
+            background:
+                radial-gradient(circle at 20% 20%, rgba(255, 107, 129, 0.22), transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(248, 194, 145, 0.16), transparent 45%),
+                linear-gradient(160deg, #160912 0%, #0b0c10 55%, #190914 100%);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* القلوب الطائرة في الخلفية */
+        .hearts-bg {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
             overflow: hidden;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            bottom: -40px;
+            color: rgba(255, 107, 129, 0.65);
+            animation: floatHeart linear infinite;
+            filter: drop-shadow(0 0 8px rgba(255, 107, 129, 0.45));
+        }
+
+        @keyframes floatHeart {
+            0% {
+                transform: translateY(0) translateX(0) scale(0.8) rotate(-8deg);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.9;
+            }
+            50% {
+                transform: translateY(-50vh) translateX(16px) scale(1) rotate(8deg);
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-110vh) translateX(-14px) scale(1.1) rotate(-6deg);
+                opacity: 0;
+            }
+        }
+
+        /* إطار شاشة الموبايل */
+        .phone-shell {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 412px;
+            height: min(840px, 94dvh);
+            overflow: hidden;
+            border-radius: 36px;
+            border: 2px solid rgba(255, 107, 129, 0.35);
+            box-shadow:
+                0 25px 70px rgba(0, 0, 0, 0.75),
+                0 0 35px rgba(255, 107, 129, 0.18);
+            background-color: #0b0c10;
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease;
+        }
+
+        .phone-shell.leaving {
+            transform: scale(1.06);
+            opacity: 0;
+            filter: blur(8px);
         }
 
         #intro-screen {
             position: relative;
             width: 100%;
-            height: 100vh;
+            height: 100%;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
             align-items: center;
             text-align: center;
-            padding: 40px 20px;
-            /* استخدام صورتك es.jpg كخلفية للشاشة */
-            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('es.jpg') no-repeat center center/cover;
+            padding: 36px 20px;
+            background:
+                radial-gradient(circle at center, rgba(255, 107, 129, 0.16), rgba(11, 12, 16, 0.75) 75%),
+                linear-gradient(rgba(0, 0, 0, 0.58), rgba(0, 0, 0, 0.7)),
+                url('es.jpg') no-repeat center center/cover;
         }
 
         .center-content {
@@ -41,12 +111,13 @@
             display: flex;
             flex-direction: column;
             align-items: center;
+            width: 100%;
         }
 
         .to-my-love {
             font-family: 'Cinzel', serif;
-            font-size: 1.5rem;
-            letter-spacing: 6px;
+            font-size: 1.35rem;
+            letter-spacing: 5px;
             color: #f8c291;
             margin-bottom: 10px;
             text-transform: uppercase;
@@ -54,42 +125,44 @@
 
         .her-name {
             font-family: 'Great Vibes', cursive;
-            font-size: 5.5rem;
+            font-size: 4.8rem;
             color: #ffffff;
-            text-shadow: 0 0 20px rgba(255, 107, 129, 0.8);
-            margin-bottom: 30px;
-            line-height: 1;
+            text-shadow: 0 0 22px rgba(255, 107, 129, 0.85);
+            margin-bottom: 26px;
+            line-height: 1.05;
         }
 
-        /* خانة الباسورد مكان START THE JOURNEY */
+        /* خانة الباسورد */
         .start-btn {
             display: inline-block;
-            padding: 15px 40px;
-            font-size: 1rem;
+            padding: 14px 28px;
+            font-size: 0.95rem;
             font-weight: 700;
-            letter-spacing: 3px;
+            letter-spacing: 2.5px;
             color: #fff;
-            background: transparent;
+            background: rgba(11, 12, 16, 0.45);
             border: 2px solid #ff6b81;
             border-radius: 50px;
             text-decoration: none;
             outline: none;
             text-align: center;
-            width: 260px;
-            transition: all 0.4s ease;
-            box-shadow: 0 0 15px rgba(255, 107, 129, 0.3);
+            width: 250px;
+            transition: all 0.35s ease;
+            box-shadow: 0 0 16px rgba(255, 107, 129, 0.35);
+            font-family: 'Montserrat', sans-serif;
         }
 
         .start-btn:focus {
-            background: rgba(255, 107, 129, 0.2);
-            box-shadow: 0 0 30px rgba(255, 107, 129, 0.8);
-            transform: scale(1.05);
+            background: rgba(255, 107, 129, 0.25);
+            box-shadow: 0 0 28px rgba(255, 107, 129, 0.85);
+            transform: scale(1.04);
         }
 
         .start-btn::placeholder {
-            color: rgba(255, 255, 255, 0.75);
+            color: rgba(255, 255, 255, 0.78);
             font-weight: 500;
             letter-spacing: 2px;
+            font-size: 0.88rem;
         }
 
         #error-msg {
@@ -97,12 +170,98 @@
             font-size: 0.95rem;
             color: #ff6b81;
             min-height: 22px;
+            font-weight: 600;
+            text-shadow: 0 0 10px rgba(0, 0, 0, 0.9);
+        }
+
+        /* العداد بعد الباسورد */
+        #counter-box {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            animation: popIn 0.6s ease forwards;
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: translateY(16px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .since-date {
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            color: #f8c291;
+            margin-bottom: 14px;
+            text-shadow: 0 0 12px rgba(0, 0, 0, 0.8);
+        }
+
+        .counter-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+            width: 100%;
+            max-width: 340px;
+            margin-bottom: 24px;
+        }
+
+        .time-unit {
+            background: rgba(11, 12, 16, 0.68);
+            border: 1px solid rgba(255, 107, 129, 0.45);
+            border-radius: 16px;
+            padding: 12px 6px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .time-num {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #ffffff;
+            text-shadow: 0 0 12px rgba(255, 107, 129, 0.6);
+        }
+
+        .time-label {
+            font-size: 0.68rem;
+            letter-spacing: 1px;
+            color: #f8c291;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        .continue-btn {
+            display: inline-block;
+            padding: 14px 36px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            letter-spacing: 3px;
+            color: #ffffff;
+            background: rgba(255, 107, 129, 0.18);
+            border: 2px solid #ff6b81;
+            border-radius: 50px;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-family: 'Montserrat', sans-serif;
+            box-shadow: 0 0 20px rgba(255, 107, 129, 0.45);
+            transition: all 0.35s ease;
+        }
+
+        .continue-btn:hover {
+            background: #ff6b81;
+            box-shadow: 0 0 32px rgba(255, 107, 129, 0.9);
+            transform: scale(1.05);
         }
 
         .signature {
-            font-size: 0.95rem;
-            letter-spacing: 2px;
-            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+            letter-spacing: 1.8px;
+            color: rgba(255, 255, 255, 0.85);
             font-weight: 300;
         }
 
@@ -110,37 +269,150 @@
             color: #ff6b81;
             font-weight: 600;
         }
+
+        @media (max-width: 520px) {
+            body {
+                padding: 0;
+            }
+
+            .phone-shell {
+                max-width: 100%;
+                height: 100dvh;
+                border-radius: 0;
+                border: none;
+                box-shadow: none;
+            }
+        }
     </style>
 </head>
 <body>
 
-    <div id="intro-screen">
-        <div class="center-content">
-            <div class="to-my-love">TO MY LOVE</div>
-            <div class="her-name">Jana</div>
-            <input type="password" id="pass" class="start-btn" placeholder="START THE JOURNEY" autocomplete="off">
-            <div id="error-msg"></div>
-        </div>
+    <div class="hearts-bg" id="hearts-bg"></div>
 
-        <div class="signature">
-            From your love, <span>Eyad Shawky</span> ❤️
+    <div class="phone-shell" id="phone-shell">
+        <div id="intro-screen">
+            <div class="center-content">
+                <div class="to-my-love">TO MY LOVE</div>
+                <div class="her-name">Jana</div>
+
+                <!-- مرحلة الباسورد -->
+                <div id="lock-box">
+                    <input type="password" id="pass" class="start-btn" placeholder="START THE JOURNEY" autocomplete="off">
+                    <div id="error-msg"></div>
+                </div>
+
+                <!-- مرحلة العداد وزرار CONTINUE -->
+                <div id="counter-box">
+                    <div class="since-date">2024 • 19 يناير ❤️</div>
+                    <div class="counter-grid">
+                        <div class="time-unit">
+                            <div class="time-num" id="days">0</div>
+                            <div class="time-label">Days</div>
+                        </div>
+                        <div class="time-unit">
+                            <div class="time-num" id="hours">00</div>
+                            <div class="time-label">Hours</div>
+                        </div>
+                        <div class="time-unit">
+                            <div class="time-num" id="minutes">00</div>
+                            <div class="time-label">Mins</div>
+                        </div>
+                        <div class="time-unit">
+                            <div class="time-num" id="seconds">00</div>
+                            <div class="time-label">Secs</div>
+                        </div>
+                    </div>
+                    <button type="button" class="continue-btn" onclick="goToJourney()">CONTINUE</button>
+                </div>
+            </div>
+
+            <div class="signature">
+                From your love, <span>Eyad Shawky</span> ❤️
+            </div>
         </div>
     </div>
 
     <script>
         const passInput = document.getElementById("pass");
         const errorMsg = document.getElementById("error-msg");
+        const lockBox = document.getElementById("lock-box");
+        const counterBox = document.getElementById("counter-box");
+        const phoneShell = document.getElementById("phone-shell");
+
+        const startDate = new Date("2024-01-19T00:00:00+02:00");
+
+        function getEgyptNowDate() {
+            const formatter = new Intl.DateTimeFormat("en-CA", {
+                timeZone: "Africa/Cairo",
+                year: "numeric",
+                month: "2-digit",
+                day: "2-digit",
+                hour: "2-digit",
+                minute: "2-digit",
+                second: "2-digit",
+                hour12: false
+            });
+
+            const parts = formatter.formatToParts(new Date());
+            const map = {};
+            for (const part of parts) {
+                if (part.type !== "literal") {
+                    map[part.type] = part.value;
+                }
+            }
+
+            return new Date(`${map.year}-${map.month}-${map.day}T${map.hour}:${map.minute}:${map.second}+02:00`);
+        }
+
+        function updateCounter() {
+            const nowEgypt = getEgyptNowDate();
+            const diff = Math.max(0, nowEgypt.getTime() - startDate.getTime());
+
+            const totalSeconds = Math.floor(diff / 1000);
+            const days = Math.floor(totalSeconds / 86400);
+            const hours = Math.floor((totalSeconds % 86400) / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const seconds = totalSeconds % 60;
+
+            document.getElementById("days").textContent = days;
+            document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+            document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+            document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+        }
 
         passInput.addEventListener("keydown", function (e) {
             if (e.key === "Enter") {
                 if (passInput.value === "Love") {
-                    window.location.href = "Jana.html";
+                    lockBox.style.display = "none";
+                    counterBox.style.display = "flex";
+                    updateCounter();
+                    setInterval(updateCounter, 1000);
                 } else {
                     errorMsg.textContent = "حاولي تاني يا جوجو";
                     passInput.value = "";
                 }
             }
         });
+
+        function goToJourney() {
+            phoneShell.classList.add("leaving");
+            setTimeout(() => {
+                window.location.href = "Jana.html";
+            }, 520);
+        }
+
+        const heartsContainer = document.getElementById("hearts-bg");
+        const heartIcons = ["❤️", "💖", "💕", "💗", "🩷"];
+        for (let i = 0; i < 18; i++) {
+            const heart = document.createElement("span");
+            heart.className = "heart";
+            heart.textContent = heartIcons[i % heartIcons.length];
+            heart.style.left = `${(i * 5.7) % 100}%`;
+            heart.style.fontSize = `${14 + (i % 4) * 5}px`;
+            heart.style.animationDuration = `${7 + (i % 5) * 2}s`;
+            heart.style.animationDelay = `${(i % 6) * 1.1}s`;
+            heartsContainer.appendChild(heart);
+        }
     </script>
 
 </body>
