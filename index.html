@@ -61,7 +61,7 @@
             line-height: 1;
         }
 
-        /* زرار START THE JOURNEY بينقل لـ Jana.html */
+        /* خانة الباسورد مكان START THE JOURNEY */
         .start-btn {
             display: inline-block;
             padding: 15px 40px;
@@ -73,15 +73,30 @@
             border: 2px solid #ff6b81;
             border-radius: 50px;
             text-decoration: none;
-            cursor: pointer;
+            outline: none;
+            text-align: center;
+            width: 260px;
             transition: all 0.4s ease;
             box-shadow: 0 0 15px rgba(255, 107, 129, 0.3);
         }
 
-        .start-btn:hover {
-            background: #ff6b81;
+        .start-btn:focus {
+            background: rgba(255, 107, 129, 0.2);
             box-shadow: 0 0 30px rgba(255, 107, 129, 0.8);
             transform: scale(1.05);
+        }
+
+        .start-btn::placeholder {
+            color: rgba(255, 255, 255, 0.75);
+            font-weight: 500;
+            letter-spacing: 2px;
+        }
+
+        #error-msg {
+            margin-top: 12px;
+            font-size: 0.95rem;
+            color: #ff6b81;
+            min-height: 22px;
         }
 
         .signature {
@@ -103,13 +118,30 @@
         <div class="center-content">
             <div class="to-my-love">TO MY LOVE</div>
             <div class="her-name">Jana</div>
-            <a href="Jana.html" class="start-btn">START THE JOURNEY</a>
+            <input type="password" id="pass" class="start-btn" placeholder="START THE JOURNEY" autocomplete="off">
+            <div id="error-msg"></div>
         </div>
 
         <div class="signature">
             From your love, <span>Eyad Shawky</span> ❤️
         </div>
     </div>
+
+    <script>
+        const passInput = document.getElementById("pass");
+        const errorMsg = document.getElementById("error-msg");
+
+        passInput.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                if (passInput.value === "Love") {
+                    window.location.href = "Jana.html";
+                } else {
+                    errorMsg.textContent = "حاولي تاني يا جوجو";
+                    passInput.value = "";
+                }
+            }
+        });
+    </script>
 
 </body>
 </html>
